@@ -2,11 +2,11 @@ cask "ft" do
   arch arm: "arm64", intel: "x64"
   os macos: "macos", linux: "linux"
 
-  version "1.0.7"
-  sha256 arm:          "d3bf858074c7fd1685d05e99daad13e83cbf89d37c14bde811c0366aafd9a711",
-         x86_64:       "54688bfb3c8716871a36325e8a36e2d0af3fe0ecd2d1f4a08c404104195e6542",
-         arm64_linux:  "15acc33d060593f8a18c9d33c9a368fc736de45635181c65df3f35d9f873af62",
-         x86_64_linux: "7dece6d6d604a2278512cfe8432630ad0056330099108dd8418a1c94c91fb011"
+  version "1.0.8"
+  sha256 arm:          "cd6066d150aee074e8430b4426f8a8fb558961c1179c01a10440da705821e392",
+         x86_64:       "a6dba04ae7d94f2d1d1282b2893e841643da95eddb2e02ea6e4a10d7c3250f8c",
+         arm64_linux:  "9edfe20e8f7398d1dd063ade3b1afeb65a82823f305cf9d8eaaa28909ffce3f1",
+         x86_64_linux: "3048165cc225b7513bd5f2ddc200e46e6683fe465cdf36670014f21cd50c2e71"
 
   url "https://github.com/huanguan1978/ft/releases/download/v#{version}/ft-#{os}-#{arch}-#{version}.zip",
       verified: "github.com/huanguan1978/ft/"
