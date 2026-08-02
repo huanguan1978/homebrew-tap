@@ -2,139 +2,87 @@
 
 [English](README.md) | 简体中文
 
-面向 macOS 的个人 Homebrew Tap，收录我长期维护的工具应用。
+这是一个专为 **macOS** 用户创建的个人 Homebrew Tap 仓库，收录了我长期维护的工具应用。
 
-坚持一条简单原则：隐私优先、无广告、免强制注册，上手即用。
+坚持一条简单原则：**隐私优先**、无广告、**免强制注册**，上手即用。
 
-GitHub 仓库：https://github.com/huanguan1978/homebrew-tap
+> 💡 **多平台安装提示**
+> 考虑到部分 macOS 用户在工作或生活中也会使用 **Windows** 或 **Linux** 系统，为了方便您在不同平台下使用这些工具，本说明在后半部分也提供了 Windows (Winget) 及 Linux (Snap/Flatpak/Curl) 平台的官方快捷安装途径。
 
-术语对照指南（中英统一用词）：[TERMINOLOGY.md](TERMINOLOGY.md)
+---
 
-本 Tap 包含：
-- CLI 工具（ft、chapose）
-- GUI 桌面应用（chabox、fileshows、gai）
+## 🍎 macOS 安装指南（首选主通道）
 
-## 快速开始
+通过 macOS 包管理器 Homebrew，您可以非常方便地添加本 Tap 仓库并安装应用：
 
+### 1. 添加 Tap 仓库
 ```shell
 brew tap huanguan1978/tap
 ```
 
-说明：本仓库中的 Homebrew 包来自自建 Tap（`huanguan1978/tap`），不是 Homebrew 官方仓库（homebrew/core）。
+### 2. 可用应用列表
+添加 Tap 仓库后，即可通过以下命令安装对应应用：
 
-## 可用应用
+| 应用名称 | 类型 | 应用功能简介 | 推荐安装命令 | 官方页面/文档 |
+| :--- | :--- | :--- | :--- | :--- |
+| **ft** | CLI | 高性能文件处理与自动化工作流 | `brew install --cask ft` | [GitHub 仓库](https://github.com/huanguan1978/ft) |
+| **chapose** | CLI | 轻量且易集成的终端文件加密工具 | `brew install --cask chapose` | [GitHub 仓库](https://github.com/huanguan1978/chacrypt/tree/main/chapose) |
+| **chabox** | GUI | 离线优先的安全文件资料库（安全工作台） | `brew install --cask chabox` | [GitHub 仓库](https://github.com/huanguan1978/chacrypt/tree/main/chabox) |
+| **fileshows** | GUI | `ft` 的**可视化搭档**，提供文件检索与**批处理工作流** | `brew install --cask fileshows` | [官方文档](https://webpath.iche2.com/fssdoc/zh/) |
+| **gai** | GUI | **本地优先**、**按需联网**与**边用边学**的生成式 AI 工作台 | `brew install --cask gai` | [官方文档](https://webpath.iche2.com/gaidoc/zh/) |
 
-| 应用 | 类型 | 简介 | 安装命令 | 了解更多 |
-| --- | --- | --- | --- | --- |
-| ft | CLI | 高性能文件处理与自动化工作流 | brew install --cask huanguan1978/tap/ft | [GitHub](https://github.com/huanguan1978/ft) |
-| chapose | CLI | 轻量且易集成的文件加密工具 | brew install --cask huanguan1978/tap/chapose | [GitHub](https://github.com/huanguan1978/chacrypt/tree/main/chapose) |
-| chabox | GUI | 离线优先的本地安全资料库 | brew install --cask huanguan1978/tap/chabox | [GitHub](https://github.com/huanguan1978/chacrypt/tree/main/chabox) |
-| fileshows | GUI | 可视化文件检索与批处理工作流 | brew install --cask huanguan1978/tap/fileshows | [文档](https://webpath.iche2.com/fssdoc/zh/) |
-| gai | GUI | 新手友好的生成式 AI 工作台 | brew install --cask huanguan1978/tap/gai | [文档](https://webpath.iche2.com/gaidoc/zh/) |
+### 3. CLI 工具的可选安装方式
 
-## 应用介绍
+#### A. 源码编译安装（同时支持 macOS & Linux）
+如果您倾向于通过源码编译，或在 Linux 下使用 Homebrew 安装，可以使用 Formula：
+* **ft**: `brew install ft`
+* **chapose**: `brew install chapose`
 
-### ft（CLI）
+#### B. MacPorts 安装（仅支持 macOS）
+* **ft**: `sudo port install ft` （访问 [MacPorts 页面](https://ports.macports.org/port/ft/)）
+* **chapose**: `sudo port install chapose` （访问 [MacPorts 页面](https://ports.macports.org/port/chapose/)）
 
-高性能文件处理与自动化引擎，结合 Glob、文件元数据筛选（大小/时间）、MIME 过滤与正则处理，适合精细化批处理工作流。
+---
 
-了解更多：
-- GitHub：https://github.com/huanguan1978/ft
+## 🪟 Windows 安装指南（辅）
 
-支持平台：
-- macOS 14+（Sonoma 及以上，Intel 与 Apple Silicon）
-- Linux（x86_64、ARM64、RISC-V 64 位，使用 Formula 安装）
+本仓库应用均已收录于 **winget-pkgs** 官方仓库。在 Windows 平台下工作时，可以直接在终端运行以下命令：
 
-```shell
-# 推荐：预编译包
-brew install --cask huanguan1978/tap/ft
+* **ft**: `winget install gai.filetools`
+* **chapose**: `winget install gai.chapose`
+* **chabox**: `winget install gai.chabox`
+* **fileshows**: `winget install gai.fileshows`
+* **gai**: `winget install gai.gai`
 
-# 可选：Formula 安装
-brew install huanguan1978/tap/ft
+---
 
-# 可选：MacPorts 安装
-sudo port install ft
+## 🐧 Linux 安装指南（附加）
 
-# 验证
-ft --version
-ft --help
-```
+针对 Linux 系统，除了上述支持 Linux Homebrew 的 `brew install` 源码编译外，还提供了以下快捷安装方式：
 
-MacPorts 页面：https://ports.macports.org/port/ft/
+### 1. 命令行工具 (CLI) - 一键 Curl 脚本
+* **ft**: `curl -sSL https://raw.githubusercontent.com/huanguan1978/ft/main/install.sh | bash`
+* **chapose**: `curl -sSL https://raw.githubusercontent.com/huanguan1978/chacrypt/main/chapose/install.sh | bash`
 
-### chapose（CLI）
+### 2. 图形界面应用 (GUI) - Snap & Flatpak
+* **chabox**: `snap install chabox`
+* **fileshows**: `snap install fileshows` 或 `flatpak install com.iche2.fileshows`
+* **gai**: `snap install gai-tools` 或 `flatpak install com.iche2.gai`
 
-面向终端自动化场景的专业级加密 CLI，轻量、可靠、易集成。
+---
 
-了解更多：
-- GitHub：https://github.com/huanguan1978/chacrypt/tree/main/chapose
+## 📦 手动安装与自定义构建
 
-支持平台：
-- macOS 14+（Sonoma 及以上）
+如果您需要进行手动编译、获取旧版本二进制文件、或者了解更高级的自定义配置选项，请直接访问上文表格中各应用的 **GitHub 官方源码仓库** 或 **官方说明文档**，查阅其自带的编译及部署指南。
 
-```shell
-# 推荐：预编译包
-brew install --cask huanguan1978/tap/chapose
+---
 
-# 可选：Formula 安装
-brew install huanguan1978/tap/chapose
-
-# 可选：MacPorts 安装
-sudo port install chapose
-
-# 验证
-chapose --version
-```
-
-MacPorts 页面：https://ports.macports.org/port/chapose/
-
-### Homebrew 与 MacPorts（简要区别）
-
-- MacPorts 通常以源码编译为主，更偏向本机构建与可定制选项。
-- Homebrew 通常以预编译二进制包（bottle）为主，更偏向快速安装与开箱即用。
-- 以上是整体倾向而非绝对区分：Homebrew 也可源码编译，MacPorts 也提供部分二进制支持。
-- 建议同一台机器尽量以一个包管理器为主安装同类 CLI，避免 PATH 与依赖来源混用。
-
-### chabox（GUI）
-
-离线优先的安全文件工作台，聚焦本地数据主权与敏感数据保护。
-
-了解更多：
-- GitHub：https://github.com/huanguan1978/chacrypt/tree/main/chabox
-
-```shell
-brew install --cask huanguan1978/tap/chabox
-```
-
-### fileshows（GUI）
-
-`ft` 的可视化搭档，面向桌面用户提供文件检索、筛选与可复用批处理工作流。
-
-了解更多：
-- 文档：https://webpath.iche2.com/fssdoc/zh/
-
-```shell
-brew install --cask huanguan1978/tap/fileshows
-```
-
-### gai（GUI）
-
-新手友好的生成式 AI 工具，强调本地优先、按需联网与“边用边学”的可控体验。
-
-了解更多：
-- 文档：https://webpath.iche2.com/gaidoc/zh/
-- PyGai 连接器：https://github.com/huanguan1978/pygai
-
-```shell
-brew install --cask huanguan1978/tap/gai
-```
-
-## 卸载
+## 🗑️ 卸载
 
 ```shell
 # 卸载单个应用
-brew uninstall --cask huanguan1978/tap/<package>
+brew uninstall --cask <package>
 
-# 取消 tap
+# 取消 tap 仓库
 brew untap huanguan1978/tap
 ```

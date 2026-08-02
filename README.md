@@ -2,140 +2,87 @@
 
 English | [简体中文](README_zh.md)
 
-A personal Homebrew tap for macOS tools.
+A personal Homebrew Tap for macOS users, offering a curated collection of utility applications I maintain.
 
-Built around a simple promise: privacy first, no ads, no forced sign-up, and practical tools you can use right away.
+Built on a simple promise: **privacy first**, no ads, **no forced sign-up**, and ready to use right out of the box.
 
-GitHub repository: https://github.com/huanguan1978/homebrew-tap
+> 💡 **Cross-Platform Availability**
+> While this tap is primarily designed for macOS users, we know you might also work on **Windows** or **Linux**. To help you use the same tools seamlessly across different environments, this guide also includes official installation paths for Windows (Winget) and Linux (Snap/Flatpak/Curl) near the bottom.
 
-Terminology guide (EN/ZH): [TERMINOLOGY.md](TERMINOLOGY.md)
+---
 
-What you will find here:
-- CLI tools (`ft`, `chapose`)
-- Desktop apps (`chabox`, `fileshows`, `gai`)
+## 🍎 macOS Installation (Primary)
 
-## Quick Start
+You can easily tap this repository and install the applications using Homebrew:
 
+### 1. Tap the Repository
 ```shell
 brew tap huanguan1978/tap
 ```
 
-Note: Homebrew packages in this repository are published via this custom tap (`huanguan1978/tap`), not Homebrew core (`homebrew/core`).
+### 2. Available Packages
+Once tapped, install any of the following applications:
 
-## Available Packages
+| Package | Type | Description | Installation Command | Official Links / Docs |
+| :--- | :--- | :--- | :--- | :--- |
+| **ft** | CLI | High-performance file operations and workflow automation | `brew install --cask ft` | [GitHub Repo](https://github.com/huanguan1978/ft) |
+| **chapose** | CLI | Lightweight, script-friendly terminal file encryption tool | `brew install --cask chapose` | [GitHub Repo](https://github.com/huanguan1978/chacrypt/tree/main/chapose) |
+| **chabox** | GUI | Offline-first secure vault for local data protection | `brew install --cask chabox` | [GitHub Repo](https://github.com/huanguan1978/chacrypt/tree/main/chabox) |
+| **fileshows** | GUI | Visual companion to `ft`, providing search and batch workflows | `brew install --cask fileshows` | [Official Docs](https://webpath.iche2.com/fssdoc/en/) |
+| **gai** | GUI | Local-first generative AI workspace featuring on-demand connectivity and learning by doing | `brew install --cask gai` | [Official Docs](https://webpath.iche2.com/gaidoc/en/) |
 
-| Package | Type | Focus | Install | Notes |
-| --- | --- | --- | --- | --- |
-| `ft` | CLI | High-performance file operations and workflow automation | `brew install --cask huanguan1978/tap/ft` | [GitHub](https://github.com/huanguan1978/ft) |
-| `chapose` | CLI | Fast, script-friendly encryption for files | `brew install --cask huanguan1978/tap/chapose` | [GitHub](https://github.com/huanguan1978/chacrypt/tree/main/chapose) |
-| `chabox` | GUI | Offline secure vault for local data protection | `brew install --cask huanguan1978/tap/chabox` | [GitHub](https://github.com/huanguan1978/chacrypt/tree/main/chabox) |
-| `fileshows` | GUI | Visual file search and batch operations | `brew install --cask huanguan1978/tap/fileshows` | [Docs](https://webpath.iche2.com/fssdoc/en/) |
-| `gai` | GUI | Beginner-friendly generative AI workspace | `brew install --cask huanguan1978/tap/gai` | [Docs](https://webpath.iche2.com/gaidoc/en/) |
+### 3. Alternative Installation Options for CLI Tools
 
-## Tool Details
+#### A. Build from Source (macOS & Linux)
+If you prefer compiling from source, or are using Homebrew on Linux, you can install via Formulae:
+* **ft**: `brew install ft`
+* **chapose**: `brew install chapose`
 
-### ft (CLI)
+#### B. MacPorts (macOS only)
+* **ft**: `sudo port install ft` (View [MacPorts Page](https://ports.macports.org/port/ft/))
+* **chapose**: `sudo port install chapose` (View [MacPorts Page](https://ports.macports.org/port/chapose/))
 
-`ft` is a high-performance engine for file management and automation. It combines glob matching, file metadata filters (size/time), MIME filtering, and regex processing for precise batch workflows.
+---
 
-Learn more:
-- GitHub: https://github.com/huanguan1978/ft
+## 🪟 Windows Installation (Secondary)
 
-Supported platforms:
-- macOS 14+ (Sonoma and later, Intel and Apple Silicon)
-- Linux (x86_64, ARM64, RISC-V 64-bit via Formula)
+All applications are published to the official **winget-pkgs** repository. If you are working on Windows, you can install them directly from your terminal:
 
-```shell
-# Install (recommended prebuilt package)
-brew install --cask huanguan1978/tap/ft
+* **ft**: `winget install gai.filetools`
+* **chapose**: `winget install gai.chapose`
+* **chabox**: `winget install gai.chabox`
+* **fileshows**: `winget install gai.fileshows`
+* **gai**: `winget install gai.gai`
 
-# Optional: install from Formula
-brew install huanguan1978/tap/ft
+---
 
-# Optional: install with MacPorts
-sudo port install ft
+## 🐧 Linux Installation (Supplemental)
 
-# Verify
-ft --version
-ft --help
-```
+For Linux environments, in addition to installing via Homebrew (`brew install <package>`), you can use the following methods:
 
-MacPorts page: https://ports.macports.org/port/ft/
+### 1. CLI Tools - One-Line Curl Install Scripts
+* **ft**: `curl -sSL https://raw.githubusercontent.com/huanguan1978/ft/main/install.sh | bash`
+* **chapose**: `curl -sSL https://raw.githubusercontent.com/huanguan1978/chacrypt/main/chapose/install.sh | bash`
 
-### chapose (CLI)
+### 2. Desktop Apps (GUI) - Snap & Flatpak
+* **chabox**: `snap install chabox`
+* **fileshows**: `snap install fileshows` or `flatpak install com.iche2.fileshows`
+* **gai**: `snap install gai-tools` or `flatpak install com.iche2.gai`
 
-`chapose` is a professional encryption CLI designed for speed, reliability, and automation-friendly terminal workflows.
+---
 
-Learn more:
-- GitHub: https://github.com/huanguan1978/chacrypt/tree/main/chapose
+## 📦 Manual Installation & Custom Builds
 
-Supported platforms:
-- macOS 14+ (Sonoma and later)
+If you need to compile from source manually, download legacy binaries, or explore advanced configurations, please visit each application's official **GitHub Repository** or **Documentation Page** (linked in the table above) for detailed build and setup instructions.
 
-```shell
-# Install (recommended prebuilt package)
-brew install --cask huanguan1978/tap/chapose
+---
 
-# Optional: install from Formula
-brew install huanguan1978/tap/chapose
-
-# Optional: install with MacPorts
-sudo port install chapose
-
-# Verify
-chapose --version
-```
-
-MacPorts page: https://ports.macports.org/port/chapose/
-
-### Homebrew vs MacPorts (Quick Note)
-
-- MacPorts generally emphasizes source-based builds, with stronger local build customization.
-- Homebrew generally emphasizes prebuilt bottles, with faster install and out-of-the-box usage.
-- This is a general tendency, not an absolute rule: Homebrew can also build from source, and MacPorts also provides some binary support.
-- On one machine, it is usually best to stick with one package manager for similar CLI tools to avoid mixed PATH and dependency sources.
-
-### chabox (GUI)
-
-`chabox` is an offline-first secure vault focused on protecting sensitive files locally before they ever leave your device.
-
-Learn more:
-- GitHub: https://github.com/huanguan1978/chacrypt/tree/main/chabox
+## 🗑️ Uninstallation
 
 ```shell
-brew install --cask huanguan1978/tap/chabox
-```
+# Remove a single package
+brew uninstall --cask <package>
 
-### fileshows (GUI)
-
-`fileshows` is a visual companion to `ft`, built for file search, filtering, and repeatable batch workflows from a desktop interface.
-
-Learn more:
-- Docs: https://webpath.iche2.com/fssdoc/en/
-
-```shell
-brew install --cask huanguan1978/tap/fileshows
-```
-
-### gai (GUI)
-
-`gai` is a beginner-friendly generative AI app with a local-first workflow, on-demand connectivity, and practical controls for learning by doing.
-
-Learn more:
-- Docs: https://webpath.iche2.com/gaidoc/en/
-- PyGai (connector): https://github.com/huanguan1978/pygai
-
-```shell
-brew install --cask huanguan1978/tap/gai
-```
-
-## Uninstall
-
-```shell
-# Remove one package
-brew uninstall --cask huanguan1978/tap/<package>
-
-# Untap repository
+# Untap the repository
 brew untap huanguan1978/tap
 ```
-
