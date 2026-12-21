@@ -2,8 +2,8 @@
 #                https://docs.brew.sh/Adding-Software-to-Homebrew#cask-stanzas
 # PLEASE REMOVE ALL GENERATED COMMENTS BEFORE SUBMITTING YOUR PULL REQUEST!
 cask "gai" do
-  version "1.2.8"
-  # sha256 "a79d7da3f5f7c64fe7a6f4ac679de087daba69978e8341d3a241a7bfd39200f5"
+  version "1.3.0"
+  # sha256 "f8d27c31e933ffc179b07ff96ad8008f70100bf6050fb4e4e1cc10f51778e169"
   sha256 :no_check
 
   url "https://webpath.iche2.com/release/Gai-#{version}-universal.dmg"
